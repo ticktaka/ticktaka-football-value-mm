@@ -1,0 +1,8 @@
+{
+  "note": "Map each venue symbol to the title of the player's English Wikipedia article (as in the article URL).",
+  "titles": {
+    "MBAPPE": "Kylian_Mbappé",
+    "HAALAND": "Erling_Haaland",
+    "JUDE": "Jude_Bellingham"
+  }
+}

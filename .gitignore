@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# local runs: keys, configs, models, data and logs never belong in the repository
+config.json
+.env
+*.key
+models/
+data/
+out/
+logs/
+predictions.json
+pageviews/

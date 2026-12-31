@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fvmm"
+version = "0.1.0"
+description = "Market making on appraised football player values: a fair-value model, a quoting model, simulators and a post-only maker"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = []  # the quoting model, simulators, predictor and live maker use the standard library only
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+train = ["numpy>=1.24", "pandas>=2.0", "xgboost>=2.0"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["fvmm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

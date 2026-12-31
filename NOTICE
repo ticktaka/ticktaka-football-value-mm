@@ -1,0 +1,8 @@
+fvmm
+Copyright 2026 The fvmm authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It does not include any market-value data, Wikipedia data or trained model
+weights. Data you download to train or run the models is subject to the terms
+of its own provider.

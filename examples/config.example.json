@@ -1,0 +1,20 @@
+{
+  "base": "https://www.tick-taka.com",
+  "predictions": "predictions.json",
+  "price_unit_eur": 1000,
+  "cap_pct": 8,
+  "stale_h": 36,
+  "fade_h": 12,
+  "status_s": 300,
+  "defaults": {
+    "style": "model",
+    "leverage": 5,
+    "glide_h": 12,
+    "max_places_per_min": 20,
+    "params": {"max_age_s": 300, "cycle_min_s": 3, "cycle_max_s": 5}
+  },
+  "symbols": [
+    {"symbol": "REPLACE_WITH_A_SYMBOL", "depth": 500},
+    {"symbol": "ANOTHER_SYMBOL", "depth": 300, "style": "anchor", "hard_floor": 1000}
+  ]
+}
