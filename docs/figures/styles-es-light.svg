@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Seis estilos: cuánto confían en el pronóstico y a qué velocidad se mueven</title>
+<desc>Anchor: trust 0.3, 240 min, 35 bps; Model: trust 0.75, 60 min, 20 bps; Fast: trust 0.9, 10 min, 10 bps; Trend: trust 0.5, 15 min, 15 bps; Contrarian: trust 0.6, 120 min, 30 bps; Mood: trust 0.75, 20 min, 15 bps</desc>
+<text x="0.0" y="22.0" font-size="17" font-weight="600" fill="#191919" text-anchor="start">Seis estilos: cuánto confían en el pronóstico y a qué velocidad se mueven</text>
+<text x="0.0" y="44.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Vida media de reacción del precio central frente al peso del pronóstico</text>
+<line x1="70.0" y1="286.5" x2="770.0" y2="286.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="290.5" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0,25</text>
+<line x1="70.0" y1="219.0" x2="770.0" y2="219.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="223.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0,50</text>
+<line x1="70.0" y1="151.5" x2="770.0" y2="151.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="155.5" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0,75</text>
+<line x1="70.0" y1="84.0" x2="770.0" y2="84.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="88.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">1,00</text>
+<line x1="70.0" y1="300.0" x2="770.0" y2="300.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="155.1" y1="84.0" x2="155.1" y2="300.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="155.1" y="318.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">10</text>
+<line x1="338.3" y1="84.0" x2="338.3" y2="300.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="338.3" y="318.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">30</text>
+<line x1="453.8" y1="84.0" x2="453.8" y2="300.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="453.8" y="318.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">60</text>
+<line x1="569.3" y1="84.0" x2="569.3" y2="300.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="569.3" y="318.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">120</text>
+<line x1="684.9" y1="84.0" x2="684.9" y2="300.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="684.9" y="318.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">240</text>
+<text x="770.0" y="338.0" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">vida media de reacción (minutos, escala log)</text>
+<text x="0.0" y="72.0" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start">confianza</text>
+<circle cx="684.9" cy="273.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="672.9" y="271.0" font-size="14" font-weight="600" fill="#191919" text-anchor="end">Anchor</text>
+<text x="672.9" y="288.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">medio diferencial 35 pb</text>
+<circle cx="453.8" cy="151.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="465.8" y="149.5" font-size="14" font-weight="600" fill="#191919" text-anchor="start">Model</text>
+<text x="465.8" y="166.5" font-size="12" font-weight="400" fill="#666666" text-anchor="start">medio diferencial 20 pb</text>
+<circle cx="155.1" cy="111.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="167.1" y="109.0" font-size="14" font-weight="600" fill="#191919" text-anchor="start">Fast</text>
+<text x="167.1" y="126.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">medio diferencial 10 pb</text>
+<circle cx="222.7" cy="219.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="222.7" y="241.0" font-size="14" font-weight="600" fill="#191919" text-anchor="middle">Trend</text>
+<text x="222.7" y="257.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">medio diferencial 15 pb</text>
+<circle cx="569.3" cy="192.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="581.3" y="190.0" font-size="14" font-weight="600" fill="#191919" text-anchor="start">Contrarian</text>
+<text x="581.3" y="207.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">medio diferencial 30 pb</text>
+<circle cx="270.7" cy="151.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="282.7" y="149.5" font-size="14" font-weight="600" fill="#191919" text-anchor="start">Mood</text>
+<text x="282.7" y="166.5" font-size="12" font-weight="400" fill="#666666" text-anchor="start">medio diferencial 15 pb</text>
+</svg>

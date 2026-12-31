@@ -25,7 +25,7 @@ import sys
 from collections import deque
 from dataclasses import fields
 from decimal import Decimal
-from typing import Deque, Dict, List, Optional, Tuple
+from typing import Callable, Deque, Dict, List, Optional, Tuple
 
 from ..quoting import (BPS, BUY, CONVERGE, SELL, STYLES, FairCenter, Own, decide, impact_price, make_shape,
                        own_depth, quote_center)
@@ -41,7 +41,10 @@ R = 0.02
 
 def run(hours: float, depth: float, price: float, ref: float, seed: int, p: WalkParams, takers_per_min: float,
         makers_per_min: float, beat_s: float = 58.0, major_at: float = 0.0, major_to: float = 0.0,
-        center_kind: str = "walk", view: float = 0.0, quiet: bool = False) -> Dict[str, float]:
+        center_kind: str = "walk", view: float = 0.0, quiet: bool = False,
+        observe: Optional[Callable[[float, float, float, float, List[Own]], None]] = None) -> Dict[str, float]:
+    """One stress run. observe(t, center, quote_center, mark, our_orders), if given, is called at every decision
+    step (used to draw the figures in docs/figures)."""
     rng = random.Random(seed)
     tick, step, min_qty, max_qty = Decimal(1), Decimal("0.0001"), Decimal("0.0001"), Decimal(10 ** 6)
     cap_per_s = math.log1p(CAP) / WINDOW
@@ -178,6 +181,8 @@ def run(hours: float, depth: float, price: float, ref: float, seed: int, p: Walk
         inv_notional = float(inv) * center.price
         qc = quote_center(center.price, inv_notional, soft, soft, p.skew_bps)
         mine = list(own.values())
+        if observe is not None:
+            observe(now, center.price, qc, mark, mine)
         total_time += dt_wall
         if own_depth(mine, BUY) >= depth and own_depth(mine, SELL) >= depth:
             ok_time += dt_wall

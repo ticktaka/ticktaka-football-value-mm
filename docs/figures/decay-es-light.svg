@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>El pronóstico se apaga cuatro meses después de una tasación</title>
+<desc>&lt; 30 días: 10,1 %; 30–60 días: 14,2 %; 60–120 días: 12,7 %; 120–240 días: 1,6 %</desc>
+<text x="0.0" y="22.0" font-size="17" font-weight="600" fill="#191919" text-anchor="start">El pronóstico se apaga cuatro meses después de una tasación</text>
+<text x="0.0" y="44.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Menos error que «sin cambio» según los días desde la última tasación (≥ 10 M€, con atención, 2019–2026)</text>
+<line x1="48.0" y1="205.0" x2="790.0" y2="205.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="40.0" y="209.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">5 %</text>
+<line x1="48.0" y1="150.0" x2="790.0" y2="150.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="40.0" y="154.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">10 %</text>
+<line x1="48.0" y1="95.0" x2="790.0" y2="95.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="40.0" y="99.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">15 %</text>
+<line x1="48.0" y1="260.0" x2="790.0" y2="260.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="40.0" y="264.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0 %</text>
+<path d="M128.8,260.0 V152.9 A4,4 0 0 1 132.8,148.9 H148.8 A4,4 0 0 1 152.8,152.9 V260.0 Z" fill="#257de0"/>
+<text x="140.8" y="140.9" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">10,1 %</text>
+<text x="140.8" y="282.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">&lt; 30 días</text>
+<path d="M314.2,260.0 V107.8 A4,4 0 0 1 318.2,103.8 H334.2 A4,4 0 0 1 338.2,107.8 V260.0 Z" fill="#257de0"/>
+<text x="326.2" y="95.8" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">14,2 %</text>
+<text x="326.2" y="282.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">30–60 días</text>
+<path d="M499.8,260.0 V124.3 A4,4 0 0 1 503.8,120.3 H519.8 A4,4 0 0 1 523.8,124.3 V260.0 Z" fill="#257de0"/>
+<text x="511.8" y="112.3" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">12,7 %</text>
+<text x="511.8" y="282.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">60–120 días</text>
+<path d="M685.2,260.0 V246.4 A4,4 0 0 1 689.2,242.4 H705.2 A4,4 0 0 1 709.2,246.4 V260.0 Z" fill="#257de0"/>
+<text x="697.2" y="234.4" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">1,6 %</text>
+<text x="697.2" y="282.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">120–240 días</text>
+</svg>

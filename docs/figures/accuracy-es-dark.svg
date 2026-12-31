@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="370" viewBox="0 0 800 370" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>La atención en Wikipedia mejora todas las pruebas</title>
+<desc>Jugadores ≥ 10 M€ años de prueba 2019–2026: 7,8 % / 11,3 %; Jugadores ≥ 10 M€ años de prueba 2024–2026: 12,5 % / 16,3 %; Jugadores ≥ 50 M€ años de prueba 2019–2026: −0,2 % / 4,3 %; Jugadores ≥ 50 M€ años de prueba 2024–2026: 4,2 % / 10,4 %</desc>
+<text x="0.0" y="22.0" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start">La atención en Wikipedia mejora todas las pruebas</text>
+<text x="0.0" y="44.0" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Menos error absoluto que predecir «sin cambio», evaluación año a año</text>
+<rect x="0.0" y="66.0" width="12" height="12" rx="3" fill="#4d5561"/>
+<text x="18.0" y="76.0" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start">Solo historial de valores</text>
+<rect x="220.0" y="66.0" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="238.0" y="76.0" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start">Más atención en Wikipedia</text>
+<line x1="358.6" y1="98.0" x2="358.6" y2="326.0" stroke="#262c36" stroke-width="1"/>
+<text x="358.6" y="346.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">5 %</text>
+<line x1="482.4" y1="98.0" x2="482.4" y2="326.0" stroke="#262c36" stroke-width="1"/>
+<text x="482.4" y="346.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">10 %</text>
+<line x1="606.2" y1="98.0" x2="606.2" y2="326.0" stroke="#262c36" stroke-width="1"/>
+<text x="606.2" y="346.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">15 %</text>
+<line x1="730.0" y1="98.0" x2="730.0" y2="326.0" stroke="#262c36" stroke-width="1"/>
+<text x="730.0" y="346.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">20 %</text>
+<line x1="234.8" y1="98.0" x2="234.8" y2="326.0" stroke="#3d444d" stroke-width="1"/>
+<text x="234.8" y="346.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">0 %</text>
+<text x="0.0" y="117.0" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">Jugadores ≥ 10 M€</text>
+<text x="0.0" y="135.0" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">años de prueba 2019–2026</text>
+<path d="M234.8,104.0 H423.9 A4,4 0 0 1 427.9,108.0 V114.0 A4,4 0 0 1 423.9,118.0 H234.8 Z" fill="#4d5561"/>
+<text x="433.9" y="115.5" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">7,8 %</text>
+<path d="M234.8,120.0 H510.6 A4,4 0 0 1 514.6,124.0 V130.0 A4,4 0 0 1 510.6,134.0 H234.8 Z" fill="#338ced"/>
+<text x="520.6" y="131.5" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="start">11,3 %</text>
+<text x="0.0" y="175.0" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">Jugadores ≥ 10 M€</text>
+<text x="0.0" y="193.0" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">años de prueba 2024–2026</text>
+<path d="M234.8,162.0 H540.3 A4,4 0 0 1 544.3,166.0 V172.0 A4,4 0 0 1 540.3,176.0 H234.8 Z" fill="#4d5561"/>
+<text x="550.3" y="173.5" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">12,5 %</text>
+<path d="M234.8,178.0 H634.4 A4,4 0 0 1 638.4,182.0 V188.0 A4,4 0 0 1 634.4,192.0 H234.8 Z" fill="#338ced"/>
+<text x="644.4" y="189.5" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="start">16,3 %</text>
+<text x="0.0" y="233.0" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">Jugadores ≥ 50 M€</text>
+<text x="0.0" y="251.0" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">años de prueba 2019–2026</text>
+<path d="M234.8,220.0 H233.8 A4,4 0 0 0 229.8,224.0 V230.0 A4,4 0 0 0 233.8,234.0 H234.8 Z" fill="#4d5561"/>
+<text x="240.8" y="231.5" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">−0,2 %</text>
+<path d="M234.8,236.0 H337.2 A4,4 0 0 1 341.2,240.0 V246.0 A4,4 0 0 1 337.2,250.0 H234.8 Z" fill="#338ced"/>
+<text x="347.2" y="247.5" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="start">4,3 %</text>
+<text x="0.0" y="291.0" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">Jugadores ≥ 50 M€</text>
+<text x="0.0" y="309.0" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">años de prueba 2024–2026</text>
+<path d="M234.8,278.0 H334.8 A4,4 0 0 1 338.8,282.0 V288.0 A4,4 0 0 1 334.8,292.0 H234.8 Z" fill="#4d5561"/>
+<text x="344.8" y="289.5" font-size="12.5" font-weight="400" fill="#9198a1" text-anchor="start">4,2 %</text>
+<path d="M234.8,294.0 H488.3 A4,4 0 0 1 492.3,298.0 V304.0 A4,4 0 0 1 488.3,308.0 H234.8 Z" fill="#338ced"/>
+<text x="498.3" y="305.5" font-size="12.5" font-weight="600" fill="#e6edf3" text-anchor="start">10,4 %</text>
+</svg>

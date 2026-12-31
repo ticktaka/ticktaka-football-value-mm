@@ -13,6 +13,10 @@
 
 ## 1. El contexto
 
+> [!NOTE]
+> **En una línea:** pronosticar el próximo valor publicado, tratar los límites de inventario como el sistema de
+> riesgo y seguir rápido una nueva tasación sin atravesar nunca un cortacircuitos.
+
 El contrato es un futuro perpetuo cuyo precio de referencia es el valor de mercado publicado de un futbolista. Un
 pago de financiación (funding) acerca el precio negociado a esa referencia, y la referencia cambia a saltos: una
 gran revisión de muchos jugadores unas pocas veces al año y actualizaciones individuales más pequeñas entre medias.
@@ -33,6 +37,10 @@ De ahí se siguen tres cosas que dan forma a todo lo demás.
   referencia, pero sin atravesar los cortacircuitos de un salto.
 
 ## 2. Modelo de valor justo
+
+> [!NOTE]
+> **Resultado:** 11 % menos error que «sin cambio» en el conjunto y 16 % desde 2024, con la dirección acertada el
+> 75-80 % de las veces. Más débil por encima de 50 M€ y pasados cuatro meses desde una tasación.
 
 ### Objetivo y muestras
 
@@ -80,7 +88,12 @@ Medidas, ponderadas como arriba:
 - **R²** frente a la misma referencia;
 - **dirección**: la proporción de intervalos con cambio cuyo signo se predijo bien.
 
-Resultados (años de prueba 2019 a 2026):
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accuracy-es-dark.svg">
+  <img alt="Menos error absoluto que sin cambio, solo historial de valores frente a historial más atención en Wikipedia, para jugadores de al menos 10 M€ y 50 M€, años de prueba 2019-2026 y 2024-2026; las cifras están en la tabla de abajo" src="figures/accuracy-es-light.svg">
+</picture>
+
+Los mismos resultados con R² y dirección (años de prueba 2019 a 2026):
 
 | Jugadores | Años de prueba | Modelo | Menos error | R² | Dirección |
 |---|---|---|---|---|---|
@@ -119,6 +132,11 @@ En pruebas aparte, añadir datos de partidos (minutos jugados, titularidades) so
 bastante más. No se incluye porque los datos de partidos con los que probamos no pueden usarse con fines
 comerciales. La información de lesiones aportó poco una vez conocido el tiempo de juego.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/decay-es-dark.svg">
+  <img alt="Menos error que sin cambio según los días desde la última tasación: 10,1 % con menos de 30 días, 14,2 % entre 30 y 60, 12,7 % entre 60 y 120, 1,6 % entre 120 y 240" src="figures/decay-es-light.svg">
+</picture>
+
 ### De la predicción a las cotizaciones
 
 `fvmm.predict` escribe una predicción por símbolo cada hora. El creador de mercado la lee mediante
@@ -132,6 +150,10 @@ comerciales. La información de lesiones aportó poco una vez conocido el tiempo
 - la reduce linealmente a 0 en 12 horas cuando tiene más de 36 horas de antigüedad.
 
 ## 3. Modelo de cotización
+
+> [!NOTE]
+> **En una línea:** el centro avanza hacia la creencia bajo tres límites estrictos, el inventario desplaza todas
+> las cotizaciones y cada paso hace una sola acción solo-pasiva.
 
 ### Creencia y precio central
 
@@ -157,8 +179,9 @@ media de reacción del estilo. Cada paso respeta tres límites estrictos:
   frena la marca, el centro espera a que se la lleven en lugar de escaparse.
 
 Tras una gran revisión, la vida media de reacción baja a 10 minutos como mucho hasta que el centro está a menos de
-un 0,3 % de la nueva creencia. El límite de velocidad sigue vigente, así que una revisión del 20 % tarda unos 20
-minutos.
+un 0,3 % de la nueva creencia. El límite de velocidad sigue vigente: en el simulador, una revisión de +20 % lleva
+10 puntos hechos a los 10 minutos, 15 a los 20 y queda a menos de un 0,3 % hacia los 50 (panel derecho de la figura
+de §4).
 
 ### Inventario
 
@@ -171,12 +194,17 @@ así que cada límite blando de inventario desplaza todas las cotizaciones `skew
 posición, hasta el límite duro. Por encima del 70 % de H, el lado que aumentaría la posición se cotiza `wide_bps`
 más lejos; al llegar a H se retira.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/skew-es-dark.svg">
+  <img alt="Desplazamiento del centro de cotización según el inventario, estilo Model: una recta de +150 pb en -2,5 D a -150 pb en +2,5 D, plana más allá; las líneas discontinuas marcan el 70 % del límite duro, donde el lado que suma se cotiza más lejos, y el límite duro, donde se retira" src="figures/skew-es-light.svg">
+</picture>
+
 Es el precio de reserva de Avellaneda y Stoikov (2008), r = s − q γ σ² (T − t), con el término de horizonte
 sustituido por una constante, como en la aproximación de horizonte infinito de Guéant, Lehalle y Fernandez-Tapia
 (2013) y Guéant (2017). La constante se fija según el rango de inventario que estamos dispuestos a mantener y no
-según una estimación de la aversión al riesgo: se sabe que el sesgo teórico es demasiado fuerte en la práctica, y
-un backtest abierto de GLFT encontró que había que reducirlo en un orden de magnitud (documentación de
-hftbacktest). El medio diferencial (half spread) es un parámetro fijo por estilo. En la descomposición de Glosten y
+según una estimación de la aversión al riesgo: en la práctica el sesgo teórico puede ser demasiado fuerte. Un
+backtest abierto de GLFT con datos reales de mercado lo encontró demasiado fuerte y lo multiplicó por 0,05
+(documentación de hftbacktest). El medio diferencial (half spread) es un parámetro fijo por estilo. En la descomposición de Glosten y
 Harris (1988) tiene que pagar el procesamiento de órdenes, el inventario y la selección adversa; aquí esta última
 importa sobre todo en torno a las revisiones.
 
@@ -206,6 +234,11 @@ antes), y una que tocaría la orden de cualquier otro se mueve detrás del mejor
 `fvmm.quoting.STYLES` define seis estilos. El creador de mercado real usa uno de ellos con el término de opinión a
 cero; los seis juntos son lo que el simulador de varios estilos pone en un mismo libro.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/styles-es-dark.svg">
+  <img alt="Seis estilos por vida media de reacción y confianza: Fast 10 min y 0,9, Trend 15 min y 0,5, Mood 20 min y 0,75, Model 60 min y 0,75, Contrarian 120 min y 0,6, Anchor 240 min y 0,3" src="figures/styles-es-light.svg">
+</picture>
+
 | Estilo | trust | opinión (pb / vida media min) | reacción (min) | momentum | medio diferencial (pb) | niveles | parte de D | límites S / H (×D) | skew (pb) |
 |---|---|---|---|---|---|---|---|---|---|
 | Anchor (ancla) | 0,3 | 20 / 360 | 240 | – | 35 | 3-5 | 1,2 | 1,5 / 3,0 | 80 |
@@ -222,6 +255,9 @@ a una pregunta práctica: ¿cómo se comportan las reglas de inventario cuando o
 como nosotros?
 
 ## 4. Simulación
+
+> [!NOTE]
+> **Resultado:** todas las restricciones se cumplen en todas las ejecuciones. Prueban mecánica, no rentabilidad.
 
 ### Prueba de estrés (`fvmm.sim.stress`)
 
@@ -252,6 +288,11 @@ torno al centro de cotización (1 es una línea recta); a escala de minutos, amb
 el centro de valor justo va hacia el pronóstico (mínimo entre −6 % y −7 % según la semilla) a una décima parte del
 límite de velocidad, más o menos.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/paths-es-dark.svg">
+  <img alt="Trayectorias simuladas. Izquierda: con un pronóstico de -7 % el precio central baja a cerca de -5 % en tres horas. Derecha: tras una revisión de +20 % el centro sube 10 puntos en 10 minutos y alcanza la nueva referencia en una hora más o menos; la marca lo sigue" src="figures/paths-es-light.svg">
+</picture>
+
 ### Mercado de varios estilos (`fvmm.sim.multi`)
 
 Los seis estilos cotizan en un mismo libro. Los tomadores externos llegan al azar (0,5 por minuto por defecto).
@@ -280,6 +321,9 @@ externos por minuto, D = 100.000):
 Estas cifras describen la mecánica del simulador, no lo que ganaría un creador de mercado en un mercado real.
 
 ## 5. El creador de mercado real
+
+> [!IMPORTANT]
+> **Solo-pasivo · una cuenta · sin movimiento artificial.**
 
 `fvmm.live.maker` usa un estilo por símbolo en una cuenta:
 
@@ -331,6 +375,8 @@ original antes de usar uno.
   todavía puede ejecutarse contra una orden que llegó entretanto (en mercados sin opción post-only, la orden opera
   entonces como tomadora).
 
+<sub>Figuras: `python docs/figures/make_figures.py`.</sub>
+
 ## 8. Referencias
 
 Las referencias son las mismas que en la [versión en inglés](methods.md#8-references).
@@ -355,8 +401,8 @@ Creación de mercado y microestructura
 - Kyle, A. S. (1985). Continuous auctions and insider trading. *Econometrica* 53(6), 1315-1335.
 - Stoikov, S. (2018). The micro-price: a high-frequency estimator of future prices. *Quantitative Finance* 18(12),
   1959-1966.
-- Documentación de hftbacktest, tutorial "GLFT market making model and grid trading",
-  https://hftbacktest.readthedocs.io/
+- Documentación de hftbacktest. Tutorial "Guéant-Lehalle-Fernandez-Tapia market making model and grid trading",
+  https://hftbacktest.readthedocs.io/en/latest/tutorials/GLFT%20Market%20Making%20Model%20and%20Grid%20Trading.html
 
 Valores de mercado en el fútbol
 
@@ -370,8 +416,10 @@ Valores de mercado en el fútbol
 Datos de atención y modelos
 
 - Chen, T., y Guestrin, C. (2016). XGBoost: a scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD
-  International Conference on Knowledge Discovery and Data Mining*, 785-794.
+  International Conference on Knowledge Discovery and Data Mining*, 785-794. doi:10.1145/2939672.2939785.
 - Moat, H. S., Curme, C., Avakian, A., Kenett, D. Y., Stanley, H. E., y Preis, T. (2013). Quantifying Wikipedia
   usage patterns before stock market moves. *Scientific Reports* 3, 1801.
-- Wikimedia Foundation. API REST de visitas (datos publicados bajo CC0),
-  https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews
+- Wikimedia Foundation. Documentación de la Analytics API, https://doc.wikimedia.org/analytics-api/. Los datos de
+  visitas están disponibles bajo CC0: https://dumps.wikimedia.org/other/pageviews/readme.html
+- Wikimedia Foundation. Política de User-Agent,
+  https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy

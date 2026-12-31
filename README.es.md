@@ -1,126 +1,123 @@
-# fvmm: creación de mercado sobre el valor de futbolistas
+<h1 align="center">fvmm</h1>
 
-[English](README.md)
+<p align="center">
+  <b>Creación de mercado sobre el valor de futbolistas</b><br>
+  Pronosticar la próxima tasación · cotizar a su alrededor · sin tomar liquidez ni cruzarse con uno mismo
+</p>
 
-Algunos derivados no siguen a un activo que cotiza. Su referencia es una *tasación*: el valor de mercado publicado
-de un futbolista, que cambia a saltos unas pocas veces al año. Crear mercado en un contrato así es poco habitual
-por tres motivos: no hay con qué cubrirse, las órdenes del propio creador de mercado suelen ser casi todo el libro,
-y el único dato que de verdad importa es cuál será el próximo valor publicado.
+<p align="center">
+  <a href="docs/methods.es.md">Métodos</a> ·
+  <a href="#inicio-rápido">Inicio rápido</a> ·
+  <a href="README.md">English</a>
+</p>
 
-Este repositorio contiene lo que usamos para cotizar estos contratos:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/kpis-es-dark.svg">
+  <img alt="Jugadores de al menos 10 M€, años de prueba 2024 a 2026: dirección de la próxima tasación acertada en el 80 % de los casos, 16 % menos error absoluto que «sin cambio», correlación de 0,58 entre pronóstico y resultado" src="docs/figures/kpis-es-light.svg">
+</picture>
 
-- **un modelo de valor justo** que pronostica la próxima tasación a partir del historial de valores, la edad, la
-  posición y la atención en la Wikipedia en inglés (árboles de gradient boosting, evaluados año a año sin mirar al
-  futuro);
-- **un modelo de cotización** que convierte el pronóstico en un precio central que se mueve con suavidad, se
-  inclina contra el inventario, nunca se adelanta demasiado al precio de marca y no dispara los cortacircuitos,
-  más la lógica de escalera que mantiene ambos lados del libro con profundidad haciendo una sola acción por vez;
-- **dos simuladores**: una prueba de estrés de la maquinaria de cotización contra un libro ficticio, y un mercado
-  de varios estilos donde seis creadores de mercado con creencias y velocidades distintas comparten un mismo motor
-  de casamiento;
-- **un creador de mercado real solo-pasivo** (post-only) para una cuenta, con un adaptador REST, un modo de prueba
-  sin envío de órdenes y tests contra un mercado en memoria.
+## El problema
 
-Los métodos, la evaluación y las referencias están en [docs/methods.es.md](docs/methods.es.md)
-([English](docs/methods.md)).
+El contrato sigue una **tasación**, no un precio negociado: el valor de mercado publicado de un futbolista, que
+cambia a saltos unas pocas veces al año.
 
-## Contexto
-
-El código nació al cotizar contratos perpetuos sobre el valor de mercado de futbolistas en
-[Tick-Taka](https://www.tick-taka.com); por eso el adaptador de `fvmm/live/venue.py` y la fuente de datos por
-defecto del pronosticador hablan su API pública. Nada más depende del mercado: implemente los ocho métodos de la
-interfaz de mercado para otra API y el resto funciona igual.
-
-## Contenido
-
-| Ruta | Qué es |
+| Qué cambia | Qué implica |
 |---|---|
-| `fvmm/features.py` | variables del modelo, comunes al entrenamiento y a la predicción en vivo |
-| `fvmm/trees.py` | evaluador en Python puro de modelos JSON de xgboost (sin dependencias en ejecución) |
-| `fvmm/train.py` | entrenamiento y evaluación año a año con sus datos (requiere numpy, pandas, xgboost) |
-| `fvmm/predict.py` | predicciones horarias para cada símbolo listado, a partir de datos públicos |
-| `fvmm/feed.py` | cómo usa el creador de mercado las predicciones: tope, entrada gradual, antigüedad, control de tasación |
-| `fvmm/quoting.py` | creencia, precio central, sesgo por inventario, formas de escalera, función de decisión, seis estilos |
-| `fvmm/sim/` | prueba de estrés (`stress`), mercado de varios estilos (`multi`), centro de paseo aleatorio y oscilación de mercado |
-| `fvmm/live/` | creador de mercado solo-pasivo, adaptador de mercado, cliente REST firmado |
-| `examples/` | generador de datos sintéticos, configuración y títulos de artículos de ejemplo |
-| `tests/` | tests unitarios y del creador de mercado contra un mercado ficticio |
+| **No hay con qué cubrirse** | los límites de inventario son el sistema de riesgo |
+| **Tus órdenes son casi todo el libro** | las señales de flujo de órdenes te reflejan a ti |
+| **Un solo dato decide el resultado** | cuál será el próximo valor publicado |
 
-No se incluyen datos de valores de mercado, datos de Wikipedia ni pesos entrenados.
+## Cómo funciona
+
+```mermaid
+flowchart TB
+  subgraph F["1 · Pronóstico, cada hora"]
+    direction LR
+    D["Historial de valores<br/>edad · posición"] --> T["Árboles con gradient boosting"]
+    W["Visitas en Wikipedia"] --> T
+    T --> P["Pronóstico de la próxima tasación<br/>limitado a ±8 %"]
+  end
+  subgraph Q["2 · Cotización, cada pocos segundos"]
+    direction LR
+    C["Precio central<br/>límites de velocidad · banda · adelanto"] --> K["Sesgo por inventario"]
+    K --> L["Escalera solo-pasiva"] --> V[("Mercado")]
+  end
+  F --> Q
+```
+
+## Resultados
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/accuracy-es-dark.svg">
+  <img alt="Menos error absoluto que predecir sin cambio. Jugadores de al menos 10 M€: 7,8 % solo con el historial de valores, 11,3 % con la atención en Wikipedia (2019-2026); 12,5 % y 16,3 % (2024-2026). Jugadores de al menos 50 M€: -0,2 % y 4,3 % (2019-2026); 4,2 % y 10,4 % (2024-2026)." src="docs/figures/accuracy-es-light.svg">
+</picture>
+
+> [!NOTE]
+> La ventaja se apaga **cuatro meses después de una tasación**, justo cuando se acerca una gran revisión.
+> [Por qué, y las demás salvedades →](docs/methods.es.md#evaluación)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/paths-es-dark.svg">
+  <img alt="Trayectorias simuladas. Izquierda: con un pronóstico de -7 % el precio central baja a cerca de -5 % en tres horas y se queda ahí. Derecha: tras una revisión de +20 % el centro sube 10 puntos en 10 minutos, el límite de velocidad, y alcanza la nueva referencia en una hora más o menos; el precio de marca lo sigue." src="docs/figures/paths-es-light.svg">
+</picture>
 
 ## Inicio rápido
 
-Python 3.9 o superior. El modelo de cotización, los simuladores, el pronosticador y el creador de mercado usan solo
-la biblioteca estándar.
-
 ```bash
-pip install -e ".[train,test]"   # o simplemente: pip install -e .
-python -m pytest                 # unos 10 segundos
+pip install -e ".[train,test]"
+python -m pytest                                    # ~10 s
 ```
 
-Simular:
-
 ```bash
-python -m fvmm.sim.stress --hours 24                     # centro de paseo aleatorio contra un libro ficticio
-python -m fvmm.sim.stress --center fair --view -0.07     # un centro que sigue un pronóstico de -7 %
-python -m fvmm.sim.multi --hours 30 --seeds 4            # seis estilos en un mismo libro
+python -m fvmm.sim.multi --hours 30 --seeds 4       # seis estilos de cotización en un libro simulado
 ```
 
-Entrenar con datos sintéticos (sustitúyalos por los suyos; vea "Datos de entrenamiento" en los métodos):
-
 ```bash
-python examples/make_synthetic_data.py data/synthetic --players 300
-python -m fvmm.train data/synthetic models/
+python examples/make_synthetic_data.py data/fake    # datos inventados con el formato de entrenamiento
+python -m fvmm.train data/fake models/
+python -m fvmm.predict --models models/ --titles examples/titles.example.json \
+    --user-agent "su-bot/0.1 (usted@example.org)"
+cp examples/config.example.json config.json         # ponga sus símbolos y su profundidad
+python -m fvmm.live.maker --config config.json      # prueba: lee datos públicos, no envía nada
 ```
 
-Predecir y cotizar:
+> [!IMPORTANT]
+> **Solo-pasivo · una cuenta · sin movimiento artificial.** El creador de mercado real nunca toma liquidez ni
+> opera consigo mismo. Los paseos aleatorios, las oscilaciones de mercado y los cruces existen solo en los
+> simuladores. `--live` lee `FVMM_API_KEY` y `FVMM_API_SECRET` del entorno, nunca de la configuración.
 
-```bash
-cp examples/titles.example.json titles.json        # símbolo -> artículo de la Wikipedia en inglés
-python -m fvmm.predict --models models/ --titles titles.json --out predictions.json \
-    --user-agent "su-bot/0.1 (contacto: usted@example.org)"
-cp examples/config.example.json config.json        # ponga sus símbolos y su profundidad
-python -m fvmm.live.maker --config config.json     # prueba: lee datos públicos, no envía nada
-```
+## Contenido
 
-`fvmm.predict` debe ejecutarse una vez por hora (cron, un temporizador de systemd). Operar con `--live` requiere
-`FVMM_API_KEY` y `FVMM_API_SECRET` en el entorno; las claves nunca van en el archivo de configuración.
+| Parte | Módulos |
+|---|---|
+| **Pronóstico** | `features` · `train` · `trees` · `predict` · `feed` |
+| **Cotización** | `quoting`: creencia, precio central, sesgo por inventario, escalera, seis estilos |
+| **Simulación** | `sim.stress` · `sim.multi` |
+| **Operación** | `live.maker` · `live.venue` · `live.client` |
 
-## Resultados en un párrafo
+<sub>En ejecución solo usa la biblioteca estándar. No se incluyen datos de valores de mercado, datos de Wikipedia ni pesos entrenados.</sub>
 
-En una evaluación año a año sin mirar al futuro, con jugadores que valen al menos 10 M€, el modelo comete un 11 %
-menos de error absoluto que "el valor no cambiará" en el conjunto y un 16 % menos desde 2024, y acierta la
-dirección del próximo cambio entre el 75 % y el 80 % de las veces; las variables de Wikipedia aportan entre un
-cuarto y un tercio de esa mejora. Por encima de 50 M€ la mejora es menor (4 % en el conjunto, 10 % desde 2024). El
-pronóstico es más débil cuando han pasado más de cuatro meses desde la última tasación. Los detalles, las
-salvedades y las tablas están en los métodos.
+## Contexto
 
-## Avisos de seguridad
+Nació al cotizar contratos perpetuos sobre el valor de mercado de futbolistas en
+[Tick-Taka](https://www.tick-taka.com). El adaptador habla su API pública; cualquier mercado que implemente los ocho
+métodos de `fvmm/live/venue.py` funciona igual.
 
-- El creador de mercado real es **solo-pasivo** y de **una sola cuenta**: nunca envía órdenes IOC ni de mercado,
-  nunca opera consigo mismo y cancela sus propias órdenes contrarias antes de cotizar a través de ellas. Úselo en
-  una cuenta dedicada solo a esto: toda orden abierta de esa cuenta en un símbolo configurado se trata como suya.
-- No añade movimiento artificial al precio. El centro de paseo aleatorio, la oscilación común del mercado, el ruido
-  de opinión y los cruces entre mesas existen solo en los simuladores.
-- Empiece con el modo de prueba y después con poca profundidad. Revise las reglas de su mercado para creadores de
-  mercado y para el uso de la API.
-- Nada de esto es asesoramiento de inversión, y la precisión pasada de un pronóstico dice poco sobre beneficios
-  futuros.
+## Licencia
 
-## Datos y licencias
+Código: [Apache-2.0](LICENSE). Los datos son de quien los publica: necesita el derecho a usar cualquier historial de
+valores con el que entrene. Las visitas de Wikimedia son CC0.
 
-El código está bajo la [Licencia Apache 2.0](LICENSE). Los datos no: los valores de mercado publicados pertenecen a
-quien los publica, y necesita el derecho a usar cualquier historial de valores con el que entrene. Los datos de
-visitas de Wikimedia se publican bajo CC0; Wikimedia pide a los clientes automáticos que se identifiquen con un
-User-Agent descriptivo.
-
-## Cómo citar
+<details>
+<summary>Cómo citar</summary>
 
 ```bibtex
 @software{fvmm,
-  title  = {fvmm: market making on football player values},
-  year   = {2026},
-  note   = {Fair-value model, quoting model, simulators and a post-only maker},
+  title   = {fvmm: market making on football player values},
+  year    = {2026},
+  note    = {Fair-value model, quoting model, simulators and a post-only maker},
   license = {Apache-2.0}
 }
 ```
+
+</details>

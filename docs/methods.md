@@ -13,6 +13,10 @@
 
 ## 1. The setting
 
+> [!NOTE]
+> **In one line:** forecast the next published value, treat inventory limits as the risk system, and follow a
+> new valuation fast but never through a circuit breaker.
+
 The contract is a perpetual future whose reference price is a footballer's published market value. A funding
 payment pulls the traded price toward that reference, and the reference itself changes in jumps: a large
 revaluation of many players a few times a year, smaller individual updates in between. Prices are quoted in
@@ -33,6 +37,10 @@ Three things follow, and they shape everything below.
   jumping through circuit breakers.
 
 ## 2. Fair-value model
+
+> [!NOTE]
+> **Result:** 11% less error than "no change" overall and 16% since 2024, with the direction right 75-80% of the
+> time. Weakest above €50m and more than four months after a valuation.
 
 ### Target and samples
 
@@ -78,7 +86,12 @@ Scores, weighted as above:
 - **R²** against the same baseline;
 - **direction**: the share of intervals with a change whose sign was predicted correctly.
 
-Results (test years 2019 to 2026):
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accuracy-en-dark.svg">
+  <img alt="Less absolute error than no change, value history only against value history plus Wikipedia attention, for players at least €10m and €50m, test years 2019-2026 and 2024-2026; the numbers are in the table below" src="figures/accuracy-en-light.svg">
+</picture>
+
+The same results with R² and direction (test years 2019 to 2026):
 
 | Players | Test years | Model | Less error | R² | Direction |
 |---|---|---|---|---|---|
@@ -115,6 +128,11 @@ In separate tests, adding match data (minutes played, starts) on top of these in
 further. It is not included because the match data we tested with may not be used commercially. Injury
 information added little once playing time was known.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/decay-en-dark.svg">
+  <img alt="Less error than no change by days since the last valuation: 10.1% under 30 days, 14.2% at 30-60, 12.7% at 60-120, 1.6% at 120-240" src="figures/decay-en-light.svg">
+</picture>
+
 ### From prediction to quotes
 
 `fvmm.predict` writes one prediction per symbol every hour. The maker reads it through `fvmm.feed.FairFeed`, which:
@@ -127,6 +145,10 @@ information added little once playing time was known.
 - fades it linearly to 0 over 12 hours once it is more than 36 hours old.
 
 ## 3. Quoting model
+
+> [!NOTE]
+> **In one line:** the center walks toward the belief under three hard limits, inventory shifts every quote, and
+> each step takes one post-only action.
 
 ### Belief and price center
 
@@ -152,7 +174,8 @@ reaction half-life. Three hard limits apply to every step:
   the center waits for it to be taken instead of running away.
 
 After a major revaluation the reaction half-life drops to at most 10 minutes until the center is within 0.3% of
-the new belief. The speed cap still applies, so a 20% revaluation takes about 20 minutes.
+the new belief. The speed cap still applies: in the simulator a +20% revaluation is 10 points done after 10
+minutes, 15 after 20, and within 0.3% after about 50 (right panel of the figure in §4).
 
 ### Inventory
 
@@ -164,11 +187,16 @@ so every soft limit of inventory moves all quotes by `skew` basis points against
 limit. Beyond 70% of H, the side that would add to the position is quoted `wide_bps` further out; at H it is
 pulled.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/skew-en-dark.svg">
+  <img alt="Quote-center shift against inventory for the Model style: a straight line from +150 bps at -2.5 D to -150 bps at +2.5 D, flat beyond; dashed lines mark 70% of the hard limit, where the adding side is quoted wider, and the hard limit, where it is pulled" src="figures/skew-en-light.svg">
+</picture>
+
 This is the reservation price of Avellaneda and Stoikov (2008), r = s − q γ σ² (T − t), with the time-to-horizon
 term replaced by a constant, as in the infinite-horizon approximation of Guéant, Lehalle and Fernandez-Tapia (2013)
 and Guéant (2017). The constant is set by the inventory range we are willing to hold rather than by an estimate of
-risk aversion: the theoretical skew is known to be too strong in practice, and an open GLFT backtest found it had
-to be scaled down by an order of magnitude (hftbacktest documentation). The half spread is a fixed parameter per
+risk aversion: the theoretical skew can be far too strong in practice. An open GLFT backtest on real market data
+found it too strong and multiplied it by 0.05 (hftbacktest documentation). The half spread is a fixed parameter per
 style. In the decomposition of Glosten and Harris (1988) it has to pay for order processing, inventory and adverse
 selection; here the last one matters mostly around revaluations.
 
@@ -197,6 +225,11 @@ and one that would touch anyone else's order is moved behind the best level.
 `fvmm.quoting.STYLES` defines six styles. The live maker runs one of them, with the opinion term set to zero; all
 six together are what the multi-style simulator puts in one book.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/styles-en-dark.svg">
+  <img alt="Six styles by reaction half-life and trust: Fast 10 min and 0.9, Trend 15 min and 0.5, Mood 20 min and 0.75, Model 60 min and 0.75, Contrarian 120 min and 0.6, Anchor 240 min and 0.3" src="figures/styles-en-light.svg">
+</picture>
+
 | Style | trust | opinion (bps / half-life min) | reaction (min) | momentum | half spread (bps) | levels | share of D | limits S / H (×D) | skew (bps) |
 |---|---|---|---|---|---|---|---|---|---|
 | Anchor | 0.3 | 20 / 360 | 240 | – | 35 | 3-5 | 1.2 | 1.5 / 3.0 | 80 |
@@ -212,6 +245,9 @@ of several makers in Cartea, Jaimungal and Penalva 2015). Here the styles also a
 the inventory rules behave when other makers disagree with us?
 
 ## 4. Simulation
+
+> [!NOTE]
+> **Result:** every constraint holds in every run. These runs test mechanics, not profit.
 
 ### Stress test (`fvmm.sim.stress`)
 
@@ -239,6 +275,11 @@ Hourly straightness is |net hourly move| / Σ|1-minute moves| of a synthetic tap
 (1 is a straight line); both centers look like a random walk at the minute scale; the fair-value center moves toward the
 forecast (lowest point −6% to −7% depending on the seed) at about a tenth of the speed cap.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/paths-en-dark.svg">
+  <img alt="Simulated price paths. Left: with a -7% forecast the price center eases to about -5% in three hours. Right: after a +20% revaluation the center climbs 10 points in 10 minutes and reaches the new reference within about an hour; the mark follows" src="figures/paths-en-light.svg">
+</picture>
+
 ### Multi-style market (`fvmm.sim.multi`)
 
 The six styles quote into one matching book. Outside takers arrive at random (0.5 per minute by default). A
@@ -265,6 +306,9 @@ minute, D = 100,000):
 These numbers describe the mechanics of the simulator, not what a maker would earn in a real market.
 
 ## 5. The live maker
+
+> [!IMPORTANT]
+> **Post-only · one account · no artificial movement.**
 
 `fvmm.live.maker` runs one style per symbol on one account:
 
@@ -311,6 +355,8 @@ You need the right to use the valuation history you train on. Open football data
 - Post-only pricing is enforced against the book as last read; a fast market can still fill a new order against
   an order that arrived in between (the order then trades as a taker on venues without a post-only flag).
 
+<sub>Figures: `python docs/figures/make_figures.py`.</sub>
+
 ## 8. References
 
 Market making and microstructure
@@ -333,8 +379,8 @@ Market making and microstructure
 - Kyle, A. S. (1985). Continuous auctions and insider trading. *Econometrica* 53(6), 1315-1335.
 - Stoikov, S. (2018). The micro-price: a high-frequency estimator of future prices. *Quantitative Finance* 18(12),
   1959-1966.
-- hftbacktest documentation, "GLFT market making model and grid trading" tutorial,
-  https://hftbacktest.readthedocs.io/
+- hftbacktest documentation. Tutorial "Guéant-Lehalle-Fernandez-Tapia market making model and grid trading",
+  https://hftbacktest.readthedocs.io/en/latest/tutorials/GLFT%20Market%20Making%20Model%20and%20Grid%20Trading.html
 
 Football market values
 
@@ -348,7 +394,10 @@ Football market values
 Attention data and models
 
 - Chen, T., and Guestrin, C. (2016). XGBoost: a scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD
-  International Conference on Knowledge Discovery and Data Mining*, 785-794.
+  International Conference on Knowledge Discovery and Data Mining*, 785-794. doi:10.1145/2939672.2939785.
 - Moat, H. S., Curme, C., Avakian, A., Kenett, D. Y., Stanley, H. E., and Preis, T. (2013). Quantifying Wikipedia
   usage patterns before stock market moves. *Scientific Reports* 3, 1801.
-- Wikimedia Foundation. Pageviews REST API (data released under CC0), https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews
+- Wikimedia Foundation. Analytics API documentation, https://doc.wikimedia.org/analytics-api/. Pageview data are
+  available under CC0: https://dumps.wikimedia.org/other/pageviews/readme.html
+- Wikimedia Foundation. User-Agent policy,
+  https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy
